@@ -36,7 +36,15 @@ Untuk mengulang ekstraksi atas bulan yang dipilih dari tabel screening yang dise
 python model.py --project PROJECT_ID --out hasil_ulangan
 ```
 
-Repo memuat kode dan statistik agregat VIIRS tingkat kabupaten, tanpa raster, geometri GAUL, atau kredensial. Batas GAUL 2015 dipertahankan untuk konsistensi dengan screening; katalog menandainya sebagai versi lama.[3]
+Repo memuat kode, statistik agregat VIIRS tingkat kabupaten, serta [koleksi GeoTIFF Mei](geotiff/README.md). Repo tidak menyertakan geometri GAUL atau kredensial. Batas GAUL 2015 dipertahankan untuk konsistensi dengan screening; katalog menandainya sebagai versi lama.[3]
+
+## Data raster yang tersedia
+
+- **Periode:** 13 GeoTIFF, satu untuk Mei setiap tahun 2014–2026, sesuai bulan sumber seri `mei_tetap`; bukan komposit tahunan atau mosaik bulan terbaik.
+- **Cakupan spasial:** satu jendela persegi panjang tetap yang meliputi Karanganyar, Sragen, dan area sekitarnya, bukan hasil potong batas administratif. Batas grid pada [manifest](geotiff/manifest.csv): barat 110.67708373875001°, timur 111.22291707645002°, selatan −7.810416729150001°, utara −7.21875005775°.
+- **Grid dan nilai:** EPSG:4326, 131 × 142 piksel, satu band `avg_rad` Float32 dalam nW/cm²/sr; `cf_cvg > 0` dan `avg_rad` valid. NoData `−9999` bukan nol; nilai nol dan negatif yang valid dipertahankan.
+- **Batas interpretasi:** tidak ada geometri/mask GAUL pada raster; pembatasan daratan dan pembobotan regresi tidak diterapkan pada GeoTIFF. Mengambil rerata seluruh raster tidak mereproduksi statistik kabupaten secara langsung.
+- **Inventaris:** [README GeoTIFF](geotiff/README.md) menjelaskan sumber dan ketentuan penggunaan; [manifest](geotiff/manifest.csv) mencatat ID citra, grid, jumlah piksel valid/NoData, serta SHA-256 setiap berkas.
 
 Source of Administrative boundaries: The Global Administrative Unit Layers (GAUL) dataset, implemented by FAO within the CountrySTAT and Agricultural Market Information System (AMIS) projects.
 
